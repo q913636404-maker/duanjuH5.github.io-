@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>快燃短剧 - 都市女频短剧平台</title>
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入图标库 -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <style>
+        /* 自定义动画 */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* 滚动条美化 */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #F85959;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f9f0f0;
+        }
+        /* 渐变背景 */
+        .gradient-bg {
+            background: linear-gradient(135deg, #F85959 0%, #F13F79 100%);
+        }
+        /* 卡片hover动效 */
+        .drama-card {
+            transition: all 0.2s ease;
+        }
+        .drama-card:hover {
+            transform: translateY(-5px);
+        }
+        /* 集数按钮动效 */
+        .episode-btn {
+            transition: all 0.2s ease;
+        }
+        .episode-btn:hover {
+            transform: scale(1.05);
+        }
+    </style>
+    <!-- 配置Tailwind自定义样式 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#F85959', // 主色调（玫红/红橙渐变，贴合女频风格）
+                        secondary: '#FFEEF0', // 浅粉色辅助色
+                        dark: '#2A2A2A', // 深灰色（更柔和）
+                        light: '#F9F9F9', // 页面背景色
+                    },
+                    fontFamily: {
+                        sans: ['Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'xl': '12px',
+                        '2xl': '16px',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-light font-sans text-dark">
+    <!-- 顶部导航栏 -->
+    <header class="fixed top-0 left-0 right-0 bg-white shadow-md z-50">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="flex items-center">
+                <h1 class="text-xl font-bold text-white gradient-bg px-3 py-1 rounded-lg">快燃短剧</h1>
+            </div>
+            <!-- 语言切换按钮 -->
+            <button id="langSwitch" class="px-3 py-1.5 rounded-full border border-secondary bg-white shadow-sm flex items-center gap-1 hover:bg-secondary transition">
+                <span id="langText" data-lang="lang_cn">中文</span>
+                <i class="fa fa-globe text-primary"></i>
+            </button>
+        </div>
+        <!-- 分类导航栏（可滚动） -->
+        <div class="bg-white border-t border-gray-100 overflow-x-auto pb-1">
+            <div class="flex px-4 py-3 gap-3 whitespace-nowrap">
+                <button class="category-btn active px-4 py-1.5 rounded-full gradient-bg text-white shadow-sm" data-category="all">
+                    <span data-lang="all">全部</span>
+                </button>
+                <button class="category-btn px-4 py-1.5 rounded-full bg-white border border-gray-200 hover:border-primary hover:text-primary shadow-sm transition" data-category="emotion">
+                    <span data-lang="emotion">情感</span>
+                </button>
+                <button class="category-btn px-4 py-1.5 rounded-full bg-white border border-gray-200 hover:border-primary hover:text-primary shadow-sm transition" data-category="revenge">
+                    <span data-lang="revenge">复仇</span>
+                </button>
+                <button class="category-btn px-4 py-1.5 rounded-full bg-white border border-gray-200 hover:border-primary hover:text-primary shadow-sm transition" data-category="counterattack">
+                    <span data-lang="counterattack">逆袭</span>
+                </button>
+                <button class="category-btn px-4 py-1.5 rounded-full bg-white border border-gray-200 hover:border-primary hover:text-primary shadow-sm transition" data-category="fast">
+                    <span data-lang="fast">快节奏</span>
+                </button>
+                <button class="category-btn px-4 py-1.5 rounded-full bg-white border border-gray-200 hover:border-primary hover:text-primary shadow-sm transition" data-category="urban">
+                    <span data-lang="urban">都市</span>
+                </button>
+                <button class="category-btn px-4 py-1.5 rounded-full bg-white border border-gray-200 hover:border-primary hover:text-primary shadow-sm transition" data-category="marriage">
+                    <span data-lang="marriage">婚恋</span>
+                </button>
+                <button class="category-btn px-4 py-1.5 rounded-full bg-white border border-gray-200 hover:border-primary hover:text-primary shadow-sm transition" data-category="baby">
+                    <span data-lang="baby">萌宝</span>
+                </button>
+                <button class="category-btn px-4 py-1.5 rounded-full bg-white border border-gray-200 hover:border-primary hover:text-primary shadow-sm transition" data-category="female">
+                    <span data-lang="female">女频</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="container mx-auto px-4 pt-32 pb-20">
+        <!-- 剧目列表 -->
+        <div id="dramaList" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-5">
+            <!-- 剧目卡片由JS动态生成 -->
+        </div>
+    </main>
+
+    <!-- 剧集播放弹窗 -->
+    <div id="episodeModal" class="fixed inset-0 bg-black/90 z-50 hidden fade-in flex flex-col">
+        <!-- 弹窗头部 -->
+        <div class="gradient-bg text-white p-4 flex justify-between items-center">
+            <h2 id="modalDramaTitle" class="text-lg font-medium"></h2>
+            <button id="closeModal" class="text-white hover:text-secondary transition p-1">
+                <i class="fa fa-times text-xl"></i>
+            </button>
+        </div>
+        <!-- 视频播放区（模拟） -->
+        <div class="flex-1 flex items-center justify-center bg-black">
+            <div class="text-white text-center p-8">
+                <i class="fa fa-play-circle-o text-7xl mb-4 text-primary"></i>
+                <p id="playTip" data-lang="play_free" class="text-lg">正在播放免费剧集，精彩内容不容错过！</p>
+            </div>
+        </div>
+        <!-- 集数选择区 -->
+        <div class="bg-dark text-white p-4 max-h-48 overflow-y-auto">
+            <div class="grid grid-cols-8 gap-2">
+                <!-- 集数按钮由JS动态生成 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 付费提示弹窗 -->
+    <div id="payModal" class="fixed inset-0 bg-black/80 z-60 hidden fade-in flex items-center justify-center">
+        <div class="bg-white rounded-2xl w-11/12 max-w-md p-6 shadow-2xl">
+            <div class="text-center mb-4">
+                <div class="inline-block p-3 rounded-full gradient-bg mb-3">
+                    <i class="fa fa-diamond text-white text-xl"></i>
+                </div>
+                <h3 class="text-xl font-bold text-primary mb-2" data-lang="pay_title">解锁更多剧集</h3>
+                <p class="text-gray-600 text-sm" data-lang="pay_desc">后续剧集需解锁后观看，开通会员即可畅享全部内容！</p>
+            </div>
+            <!-- 价格展示（模拟） -->
+            <div class="flex justify-center gap-4 mb-6">
+                <div class="border border-primary rounded-xl p-3 w-28 text-center">
+                    <p class="text-xs text-gray-500">连续包月</p>
+                    <p class="text-xl font-bold text-primary">¥12.9</p>
+                </div>
+                <div class="border border-primary rounded-xl p-3 w-28 text-center bg-secondary">
+                    <p class="text-xs text-gray-500">推荐</p>
+                    <p class="text-xs text-gray-500">季卡</p>
+                    <p class="text-xl font-bold text-primary">¥29.9</p>
+                </div>
+            </div>
+            <div class="flex gap-3">
+                <button id="cancelPay" class="flex-1 py-2.5 border border-gray-300 rounded-xl text-gray-600 hover:bg-gray-50 transition font-medium" data-lang="cancel">取消</button>
+                <button class="flex-1 py-2.5 gradient-bg text-white rounded-xl hover:opacity-90 transition font-medium" data-lang="pay_now">立即解锁</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. 语言包配置
+        const lang = {
+            zh: {
+                title: "快燃短剧",
+                lang_cn: "中文",
+                lang_en: "英文",
+                all: "全部",
+                emotion: "情感",
+                revenge: "复仇",
+                counterattack: "逆袭",
+                fast: "快节奏",
+                urban: "都市",
+                marriage: "婚恋",
+                baby: "萌宝",
+                female: "女频",
+                play_free: "正在播放免费剧集，精彩内容不容错过！",
+                play_pay: "该剧集需解锁后观看",
+                free_tag: "免费",
+                pay_tag: "付费",
+                pay_title: "解锁更多剧集",
+                pay_desc: "后续剧集需解锁后观看，开通会员即可畅享全部内容！",
+                cancel: "取消",
+                pay_now: "立即解锁"
+            },
+            en: {
+                title: "Fast Burn Short Drama",
+                lang_cn: "Chinese",
+                lang_en: "English",
+                all: "All",
+                emotion: "Emotion",
+                revenge: "Revenge",
+                counterattack: "Counterattack",
+                fast: "Fast-paced",
+                urban: "Urban",
+                marriage: "Marriage",
+                baby: "Cute Baby",
+                female: "Female Channel",
+                play_free: "Playing free episodes, don't miss the exciting content!",
+                play_pay: "This episode needs to be unlocked to watch",
+                free_tag: "Free",
+                pay_tag: "Paid",
+                pay_title: "Unlock More Episodes",
+                pay_desc: "Subsequent episodes need to be unlocked to watch, activate membership to enjoy all content!",
+                cancel: "Cancel",
+                pay_now: "Unlock Now"
+            }
+        };
+
+        // 当前语言状态
+        let currentLang = "zh";
+
+        // 2. 模拟剧目数据
+        const dramaData = [
+            {
+                id: 1,
+                title: { zh: "离婚后，总裁前夫跪求复合", en: "After Divorce, CEO Ex-Husband Begs for Reconciliation" },
+                category: ["emotion", "marriage", "urban", "female"],
+                cover: "https://picsum.photos/300/400?random=1", // 占位图
+                episodes: 40
+            },
+            {
+                id: 2,
+                title: { zh: "重生逆袭：手撕渣男贱女", en: "Rebirth Counterattack: Tear Up Scumbag and Bitch" },
+                category: ["revenge", "counterattack", "female"],
+                cover: "https://picsum.photos/300/400?random=2",
+                episodes: 40
+            },
+            {
+                id: 3,
+                title: { zh: "萌宝助攻：爹地，妈咪又跑了", en: "Cute Baby Assist: Daddy, Mommy Ran Away Again" },
+                category: ["baby", "marriage", "emotion", "female"],
+                cover: "https://picsum.photos/300/400?random=3",
+                episodes: 40
+            },
+            {
+                id: 4,
+                title: { zh: "都市狂飙：从外卖员到千亿总裁", en: "Urban Rush: From Deliveryman to 100 Billion CEO" },
+                category: ["counterattack", "fast", "urban"],
+                cover: "https://picsum.photos/300/400?random=4",
+                episodes: 40
+            },
+            {
+                id: 5,
+                title: { zh: "复仇千金：让渣男跪地求饶", en: "Urban Rush: From Deliveryman to 100 Billion CEO" },
+                category: ["revenge", "female", "urban"],
+                cover: "https://picsum.photos/300/400?random=5",
+                episodes: 40
+            },
+            {
+                id: 6,
+                title: { zh: "闪婚老公是豪门继承人", en: "Flash Marriage Husband is the Heir of a Rich Family" },
+                category: ["marriage", "emotion", "fast", "female"],
+                cover: "https://picsum.photos/300/400?random=6",
+                episodes: 40
+            },
+            {
+                id: 7,
+                title: { zh: "萌宝驾到：爹地请签收", en: "Cute Baby Arrives: Daddy Please Sign for It" },
+                category: ["baby", "marriage", "female"],
+                cover: "https://picsum.photos/300/400?random=7",
+                episodes: 40
+            },
+            {
+                id: 8,
+                title: { zh: "快节奏逆袭：7天搞定千亿合同", en: "Fast-paced Counterattack: Secure 100 Billion Contract in 7 Days" },
+                category: ["fast", "counterattack", "urban"],
+                cover: "https://picsum.photos/300/400?random=8",
+                episodes: 40
+            }
+        ];
+
+        // 3. 核心功能函数
+        // 初始化剧目列表
+        function initDramaList(category = "all") {
+            const dramaList = document.getElementById("dramaList");
+            dramaList.innerHTML = "";
+
+            // 筛选剧目
+            let filteredDramas = dramaData;
+            if (category !== "all") {
+                filteredDramas = dramaData.filter(drama => drama.category.includes(category));
+            }
+
+            // 生成剧目卡片
+            filteredDramas.forEach(drama => {
+                const card = document.createElement("div");
+                card.className = "drama-card bg-white rounded-xl shadow-md overflow-hidden";
+                card.innerHTML = `
+                    <img src="${drama.cover}" alt="${drama.title[currentLang]}" class="w-full h-52 object-cover rounded-t-xl">
+                    <div class="p-3">
+                        <h3 class="text-sm font-medium mb-2 line-clamp-2">${drama.title[currentLang]}</h3>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs text-gray-500">${drama.episodes}集全</span>
+                            <span class="text-xs text-primary bg-secondary px-2 py-0.5 rounded-full" data-lang="free_tag">${lang[currentLang].free_tag}1-10集</span>
+                        </div>
+                    </div>
+                `;
+                // 点击卡片打开剧集弹窗
+                card.addEventListener("click", () => openEpisodeModal(drama));
+                dramaList.appendChild(card);
+            });
+        }
+
+        // 打开剧集弹窗
+        function openEpisodeModal(drama) {
+            const modal = document.getElementById("episodeModal");
+            const modalTitle = document.getElementById("modalDramaTitle");
+            const episodeGrid = modal.querySelector(".grid");
+            
+            // 设置弹窗标题
+            modalTitle.textContent = drama.title[currentLang];
+            // 生成集数按钮
+            episodeGrid.innerHTML = "";
+            for (let i = 1; i <= drama.episodes; i++) {
+                const episodeBtn = document.createElement("button");
+                const isFree = i <= 10;
+                episodeBtn.className = `episode-btn rounded-xl ${isFree ? 'bg-primary/15 text-primary border border-primary/30' : 'bg-gray-700 text-gray-400 border border-gray-600'} py-2 text-xs hover:bg-primary/20 transition`;
+                episodeBtn.innerHTML = `
+                    <span>${i}</span>
+                    <span class="block text-[10px] mt-1">${isFree ? lang[currentLang].free_tag : lang[currentLang].pay_tag}</span>
+                `;
+                // 集数点击事件
+                episodeBtn.addEventListener("click", () => {
+                    const playTip = document.getElementById("playTip");
+                    if (isFree) {
+                        playTip.textContent = lang[currentLang].play_free;
+                    } else {
+                        // 打开付费提示
+                        document.getElementById("payModal").classList.remove("hidden");
+                    }
+                });
+                episodeGrid.appendChild(episodeBtn);
+            }
+
+            // 显示弹窗
+            modal.classList.remove("hidden");
+            // 禁止页面滚动
+            document.body.style.overflow = "hidden";
+        }
+
+        // 切换语言
+        function switchLang() {
+            currentLang = currentLang === "zh" ? "en" : "zh";
+            document.getElementById("langText").textContent = lang[currentLang][currentLang === "zh" ? "lang_cn" : "lang_en"];
+            
+            // 更新所有带data-lang属性的文本
+            document.querySelectorAll("[data-lang]").forEach(el => {
+                const key = el.getAttribute("data-lang");
+                if (lang[currentLang][key]) {
+                    el.textContent = lang[currentLang][key];
+                }
+            });
+
+            // 重新初始化剧目列表（更新标题）
+            const activeCategory = document.querySelector(".category-btn.active").dataset.category;
+            initDramaList(activeCategory);
+        }
+
+        // 4. 事件绑定
+        document.addEventListener("DOMContentLoaded", () => {
+            // 初始化剧目列表
+            initDramaList();
+
+            // 分类切换
+            document.querySelectorAll(".category-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    // 切换激活状态
+                    document.querySelectorAll(".category-btn").forEach(b => {
+                        b.classList.remove("active", "gradient-bg", "text-white");
+                        b.classList.add("bg-white", "border", "border-gray-200");
+                    });
+                    btn.classList.add("active", "gradient-bg", "text-white");
+                    btn.classList.remove("bg-white", "border", "border-gray-200");
+                    // 刷新剧目列表
+                    initDramaList(btn.dataset.category);
+                });
+            });
+
+            // 语言切换
+            document.getElementById("langSwitch").addEventListener("click", switchLang);
+
+            // 关闭剧集弹窗
+            document.getElementById("closeModal").addEventListener("click", () => {
+                document.getElementById("episodeModal").classList.add("hidden");
+                document.body.style.overflow = "auto";
+            });
+
+            // 关闭付费弹窗
+            document.getElementById("cancelPay").addEventListener("click", () => {
+                document.getElementById("payModal").classList.add("hidden");
+            });
+
+            // 点击弹窗外部关闭
+            document.getElementById("episodeModal").addEventListener("click", (e) => {
+                if (e.target === document.getElementById("episodeModal")) {
+                    document.getElementById("episodeModal").classList.add("hidden");
+                    document.body.style.overflow = "auto";
+                }
+            });
+            document.getElementById("payModal").addEventListener("click", (e) => {
+                if (e.target === document.getElementById("payModal")) {
+                    document.getElementById("payModal").classList.add("hidden");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
